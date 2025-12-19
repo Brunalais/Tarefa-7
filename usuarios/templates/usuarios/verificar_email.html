@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Verificar E-mail</title>
+</head>
+<body>
+
+<h2>Verificação de E-mail</h2>
+
+<input type="email" id="email" placeholder="Digite o e-mail">
+<button onclick="verificarEmail()">Verificar</button>
+
+<p id="resultado"></p>
+
+<script>
+function verificarEmail() {
+  let email = document.getElementById("email").value;
+
+  fetch(`/verificar-email/?email=${email}`)
+    .then(response => response.json())
+    .then(data => {
+      document.getElementById("resultado").innerText = data.mensagem;
+    });
+}
+</script>
+
+</body>
+</html>
